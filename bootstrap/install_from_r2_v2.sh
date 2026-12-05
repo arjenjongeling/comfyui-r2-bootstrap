@@ -255,6 +255,7 @@ copy_r2_assets_to_comfyui() {
     filters=(
         --filter "+ /${R2_COMFYUI_PREFIX}/models/**"
         --filter "+ /${R2_COMFYUI_PREFIX}/user/**"
+        --filter "+ /${R2_COMFYUI_PREFIX}/input/**"
     )
 
     if [ "${CUSTOM_NODES_FROM_R2}" = "true" ]; then
@@ -266,9 +267,9 @@ copy_r2_assets_to_comfyui() {
     log "  Target: ${WORKSPACE_DIR}"
     log "  Transfers: ${R2_TRANSFERS}"
     if [ "${CUSTOM_NODES_FROM_R2}" = "true" ]; then
-        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/, ${R2_COMFYUI_PREFIX}/custom_nodes/"
+        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/, ${R2_COMFYUI_PREFIX}/input/, ${R2_COMFYUI_PREFIX}/custom_nodes/"
     else
-        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/"
+        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/, ${R2_COMFYUI_PREFIX}/input/"
     fi
     log "  Mode: non-destructive overlay copy"
 
