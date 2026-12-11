@@ -272,8 +272,7 @@ copy_r2_assets_to_comfyui() {
         --progress \
         --transfers "${R2_TRANSFERS}" \
         --create-empty-src-dirs \
-        "${filters[@]}" \
-        --filter '- **'
+        "${filters[@]}"
 
     log "R2 payload copied into workspace"
 }
