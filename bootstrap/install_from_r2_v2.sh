@@ -252,24 +252,19 @@ copy_r2_assets_to_comfyui() {
     local source_path="${R2_REMOTE_NAME}:${R2_BUCKET_NAME}"
     local -a filters
 
-    filters=(
-        --filter "+ /${R2_COMFYUI_PREFIX}/models/**"
-        --filter "+ /${R2_COMFYUI_PREFIX}/user/**"
-        --filter "+ /${R2_COMFYUI_PREFIX}/input/**"
-    )
-
-    if [ "${CUSTOM_NODES_FROM_R2}" = "true" ]; then
-        filters+=(--filter "+ /${R2_COMFYUI_PREFIX}/custom_nodes/**")
+    filters=(--filter "- /bootstrap/**")
+    if [ "${CUSTOM_NODE_MANIFEST_AVAILABLE}" = "true" ]; then
+        filters+=(--filter "- /${R2_COMFYUI_PREFIX}/custom_nodes/**")
     fi
 
-    log "Copying filtered R2 assets into workspace"
+    log "Copying R2 payload into workspace"
     log "  Source: ${R2_REMOTE_NAME}:${R2_BUCKET_NAME}"
     log "  Target: ${WORKSPACE_DIR}"
     log "  Transfers: ${R2_TRANSFERS}"
     if [ "${CUSTOM_NODES_FROM_R2}" = "true" ]; then
-        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/, ${R2_COMFYUI_PREFIX}/input/, ${R2_COMFYUI_PREFIX}/custom_nodes/"
+        log "  Included paths: all bucket content except bootstrap/"
     else
-        log "  Included paths: ${R2_COMFYUI_PREFIX}/models/, ${R2_COMFYUI_PREFIX}/user/, ${R2_COMFYUI_PREFIX}/input/"
+        log "  Included paths: all bucket content except bootstrap/ and ${R2_COMFYUI_PREFIX}/custom_nodes/"
     fi
     log "  Mode: non-destructive overlay copy"
 
@@ -280,7 +275,7 @@ copy_r2_assets_to_comfyui() {
         "${filters[@]}" \
         --filter '- **'
 
-    log "Filtered R2 assets copied into workspace"
+    log "R2 payload copied into workspace"
 }
 
 copy_custom_node_manifest() {

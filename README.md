@@ -40,12 +40,15 @@ comfyui/
 │   ├── text_encoders/
 │   └── controlnet/
 ├── input/                   # input images and other workflow assets
+├── custom_models/           # optional user-defined model assets
 └── user/
     └── default/
         └── workflows/
+
+workflow-automation/         # optional user-maintained automation scripts
 ```
 
-The installer always restores `comfyui/models/`, `comfyui/user/`, and `comfyui/input/`. If `bootstrap/custom_nodes.json` exists, it installs nodes from the repositories listed there. If the manifest is absent, it restores all files under `comfyui/custom_nodes/` from R2 and installs their requirements.
+The installer copies all bucket content into the workspace except `bootstrap/`. If `bootstrap/custom_nodes.json` exists, `comfyui/custom_nodes/` is excluded from that copy and nodes are installed from the repositories listed in the manifest. If the manifest is absent, `comfyui/custom_nodes/` is copied from R2 and its requirements are installed. The R2 `bootstrap/` directory is handled separately; only `bootstrap/custom_nodes.json` is fetched from it.
 
 On a GPU pod with an NVIDIA driver version 580 or newer and a GPU compute capability of 7.5 or newer, the runtime checks whether PyTorch uses CUDA 12. If so, it checks wheel availability and upgrades PyTorch to the CUDA 13.0 build before starting ComfyUI. Existing CUDA 13 installations are retained. Set `COMFYUI_AUTO_CUDA13="0"` in `bootstrap/r2.env` to disable the automatic upgrade. A failed or unverifiable upgrade prevents ComfyUI from starting.
 
